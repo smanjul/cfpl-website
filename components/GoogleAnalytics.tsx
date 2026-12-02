@@ -5,6 +5,13 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
 const GA_ID = "G-G1G060YJS6";
+declare global {
+  interface Window {
+    gtag: (command: string, ...args: unknown[]) => void;
+    dataLayer: unknown[];
+  }
+}
+
 
 export default function GoogleAnalytics() {
   const pathname = usePathname();
