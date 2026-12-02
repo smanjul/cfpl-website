@@ -1,11 +1,13 @@
-import Navbar from "@/components/Navbar";
 import Image from "next/image";
+
+export const metadata = {
+  title: "About | Dr. Manjul Sharma – Complex Flow Physics Lab",
+  description: "Dr. Manjul Sharma is an Assistant Professor at Mahindra University working on high-fidelity CFD, turbulence, and GPU-accelerated simulation of complex fluid systems.",
+};
 
 export default function About() {
   return (
     <>
-  {/*<Navbar />*/}
-
       <main className="max-w-6xl mx-auto px-10 py-20">
         
         {/* HEADER */}
@@ -166,6 +168,5 @@ export default function About() {
         </section>
 
       </main>
-    </>
   );
 }

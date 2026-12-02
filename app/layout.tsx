@@ -1,6 +1,7 @@
 import "./globals.css";
 import { Inter } from "next/font/google";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { Suspense } from "react";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 
@@ -27,6 +28,8 @@ export default function RootLayout({
         </Suspense>
 
         {children}
+
+        <Footer />
       </body>
     </html>
   );

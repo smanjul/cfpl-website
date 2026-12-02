@@ -1,10 +1,10 @@
-import Navbar from "@/components/Navbar";
+export const metadata = {
+  title: "Opportunities | Complex Flow Physics Lab",
+  description: "PhD and research intern positions at the Complex Flow Physics Lab, Mahindra University. Work on turbulence, CFD, and GPU-accelerated simulation.",
+};
 
 export default function Opportunities() {
   return (
-    <>
-      {/*<Navbar />*/}
-
       <main className="max-w-5xl mx-auto px-10 py-20">
 
         {/* HEADLINE */}
@@ -71,6 +71,5 @@ export default function Opportunities() {
         </section>
 
       </main>
-    </>
   );
 }

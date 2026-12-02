@@ -1,53 +1,120 @@
 import Image from "next/image";
-import Navbar from "@/components/Navbar";
+
+export const metadata = {
+  title: "People | Complex Flow Physics Lab",
+  description: "Meet the team at the Complex Flow Physics Lab — faculty and students at Mahindra University.",
+};
 
 export default function People() {
   return (
-    <>
-      {/*<Navbar />*/}
+    <main className="max-w-6xl mx-auto px-10 py-20">
+      <h1 className="text-4xl font-semibold mb-12">People</h1>
 
-      <main className="max-w-6xl mx-auto px-10 py-20">
-        <h1 className="text-4xl font-semibold mb-12">People</h1>
+      {/* PRINCIPAL INVESTIGATOR */}
+      <section className="mb-20">
+        <h2 className="text-2xl font-semibold mb-8 text-gray-700 uppercase tracking-widest text-sm">
+          Principal Investigator
+        </h2>
 
-        {/* Faculty */}
-        <section className="mb-16">
-          <h2 className="text-2xl font-semibold mb-6">Faculty</h2>
+        <div className="bg-white border border-gray-100 rounded-2xl shadow-sm p-8 flex flex-col md:flex-row gap-8 items-start">
 
-          <div className="flex items-center gap-6">
+          <Image
+            src="/profile.jpg"
+            alt="Dr. Manjul Sharma"
+            width={140}
+            height={140}
+            className="rounded-full object-cover border-2 border-[#B87333]/20 shadow-md shrink-0"
+          />
 
-            {/* ✅ Profile Image */}
-            <Image
-              src="/profile.jpg"
-              alt="Dr. Manjul Sharma"
-              width={112}
-              height={112}
-              className="rounded-full object-cover border shadow-sm"
-            />
+          <div className="flex-1">
+            <h3 className="text-2xl font-semibold mb-1">Dr. Manjul Sharma</h3>
+            <p className="text-gray-600 mb-1">Assistant Professor</p>
+            <p className="text-gray-500 text-sm mb-4">
+              Mechanical &amp; Aerospace Engineering · École Centrale School of Engineering · Mahindra University
+            </p>
 
-            <div>
-              <h3 className="text-lg font-medium">Dr. Manjul Sharma</h3>
-              <p className="text-gray-600">Assistant Professor</p>
-              <p className="text-gray-500 text-sm">
-                CFD • Turbulence • HPC
-              </p>
+            <p className="text-gray-700 text-sm leading-relaxed mb-5">
+              Dr. Sharma works on high-fidelity numerical simulations of turbulent and convective flows,
+              with a focus on high-order methods, immersed boundary techniques, and GPU-accelerated
+              high-performance computing. His current work, supported by an ANRF-PMECRG early career
+              grant, targets machine-learning–augmented DNS of salt-finger convection.
+            </p>
+
+            {/* Research interests */}
+            <div className="flex flex-wrap gap-2 mb-5">
+              {["CFD", "Turbulence", "DNS", "Immersed Boundary", "HPC / GPU", "Convection"].map((tag) => (
+                <span
+                  key={tag}
+                  className="text-xs font-medium px-3 py-1 rounded-full bg-[#B87333]/10 text-[#8B5520] border border-[#B87333]/20"
+                >
+                  {tag}
+                </span>
+              ))}
             </div>
 
+            {/* Links */}
+            <div className="flex flex-wrap gap-3 text-sm">
+              <a
+                href="https://scholar.google.com/citations?user=O0spKioAAAAJ"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-md border border-gray-300 text-gray-600 hover:border-[#B87333] hover:text-[#B87333] transition text-xs font-medium"
+              >
+                Google Scholar
+              </a>
+              <a
+                href="https://orcid.org/0000-0003-1845-2585"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-md border border-gray-300 text-gray-600 hover:border-[#B87333] hover:text-[#B87333] transition text-xs font-medium"
+              >
+                ORCID
+              </a>
+              <a
+                href="/cv.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-3 py-1.5 rounded-md border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition text-xs font-medium"
+              >
+                Download CV
+              </a>
+              <a
+                href="mailto:manjul.sharma@mahindrauniversity.edu.in"
+                className="px-3 py-1.5 rounded-md border border-gray-300 text-gray-600 hover:border-[#B87333] hover:text-[#B87333] transition text-xs font-medium"
+              >
+                Email
+              </a>
+            </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Students */}
-        <section>
-          <h2 className="text-2xl font-semibold mb-6">Students</h2>
+      {/* STUDENTS */}
+      <section className="mb-20">
+        <h2 className="text-sm font-semibold mb-8 text-gray-700 uppercase tracking-widest">
+          Students &amp; Research Scholars
+        </h2>
 
-          <p className="text-gray-500 italic">
-            The lab is actively recruiting PhD students and research interns. See{" "}
-            <a href="/opportunities" className="text-[#B87333] underline hover:opacity-80">
-              Opportunities
-            </a>{" "}
-            for open positions.
+        <div className="bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-10 text-center">
+          <p className="text-gray-500 text-sm mb-4">
+            The lab is actively recruiting PhD students and research interns.
           </p>
-        </section>
-      </main>
-    </>
+          <a
+            href="/opportunities"
+            className="inline-block px-6 py-2 rounded-lg border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition text-sm font-medium"
+          >
+            View Open Positions →
+          </a>
+        </div>
+      </section>
+
+      {/* ALUMNI placeholder */}
+      <section>
+        <h2 className="text-sm font-semibold mb-6 text-gray-700 uppercase tracking-widest">
+          Alumni
+        </h2>
+        <p className="text-gray-400 text-sm italic">Alumni will be listed here.</p>
+      </section>
+    </main>
   );
 }

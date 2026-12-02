@@ -1,19 +1,57 @@
-import Navbar from "@/components/Navbar";
 import FlowField from "@/components/FlowField";
-import ResearchCard from "@/components/ResearchCard";
 import PublicationItem from "@/components/PublicationItem";
 import { getRecentPublications } from "@/lib/getRecentPublications";
+import Link from "next/link";
+
+const researchAreas = [
+  {
+    title: "High-Order CFD",
+    slug: "high-order-cfd",
+    desc: "Development of high-order accurate numerical schemes for compressible and incompressible flows.",
+  },
+  {
+    title: "Turbulence & Vortex Dynamics",
+    slug: "turbulence",
+    desc: "DNS and analysis of vortex breakdown, helicity transport, and multi-scale turbulence structures.",
+  },
+  {
+    title: "Immersed Boundary Methods",
+    slug: "immersed-boundary",
+    desc: "Cartesian-grid solvers for complex and moving geometries using sharp-interface techniques.",
+  },
+  {
+    title: "Multiphase & Multiphysics Flows",
+    slug: "multiphase",
+    desc: "Coupled transport phenomena involving heat, mass transfer, and interfacial interactions.",
+  },
+];
+
+const news = [
+  {
+    date: "Jan 2026",
+    text: "ANRF-PMECRG early career grant awarded for GPU-accelerated DNS of salt-finger convection (₹6M, 2026–2029).",
+    tag: "Award",
+  },
+  {
+    date: "May 2025",
+    text: "Complex Flow Physics Lab established at the École Centrale School of Engineering, Mahindra University.",
+    tag: "Lab",
+  },
+  {
+    date: "Ongoing",
+    text: "PhD and research intern positions available in turbulence, immersed boundary methods, and high-order CFD.",
+    tag: "Positions",
+    link: "/opportunities",
+  },
+];
 
 export default function Home() {
   const publications = getRecentPublications();
 
   return (
     <>
-      {/*<Navbar />*/}
-
       {/* HERO */}
-	{/*<section className="relative h-[80vh] flex items-center justify-center text-center overflow-hidden"> */}
-	  <section className="relative w-full h-screen flex items-center justify-center text-center overflow-hidden">
+      <section className="relative w-full h-screen flex items-center justify-center text-center overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <FlowField />
         </div>
@@ -24,9 +62,7 @@ export default function Home() {
           <h1 className="text-8xl font-semibold mb-6 text-white">
             Complex Flow Physics Lab
           </h1>
-
-	{/* <p className="text-4xl text-gray-200 max-w-3xl mx-auto"> */}
-		  <p className="text-4xl text-gray-200 max-w-3xl mx-auto">
+          <p className="text-4xl text-gray-200 max-w-3xl mx-auto">
             High-fidelity simulation of complex fluid systems
           </p>
         </div>
@@ -48,7 +84,6 @@ export default function Home() {
       {/* ABOUT */}
       <section className="max-w-6xl mx-auto px-10 py-20">
         <h2 className="text-4xl font-semibold mb-6">About the Lab</h2>
-
         <p className="text-gray-700 leading-relaxed text-2xl">
           The Complex Flow Physics Lab (CFPL) focuses on high-fidelity numerical
           simulations of complex fluid systems, with emphasis on turbulence,
@@ -56,41 +91,71 @@ export default function Home() {
         </p>
       </section>
 
+      {/* NEWS */}
+      <section className="bg-gray-50 py-16 px-10 border-y border-gray-100">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-3xl font-semibold mb-10">News &amp; Updates</h2>
+          <div className="space-y-5">
+            {news.map((item, i) => (
+              <div key={i} className="flex gap-5 items-start">
+                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider pt-1 w-20 shrink-0">
+                  {item.date}
+                </span>
+                <span
+                  className={`text-xs font-semibold px-2 py-0.5 rounded-full shrink-0 mt-0.5 ${
+                    item.tag === "Award"
+                      ? "bg-amber-100 text-amber-700"
+                      : item.tag === "Lab"
+                      ? "bg-blue-100 text-blue-700"
+                      : "bg-green-100 text-green-700"
+                  }`}
+                >
+                  {item.tag}
+                </span>
+                <p className="text-gray-700 text-sm leading-relaxed">
+                  {item.text}
+                  {item.link && (
+                    <>
+                      {" "}
+                      <Link href={item.link} className="text-[#B87333] hover:underline font-medium">
+                        Apply →
+                      </Link>
+                    </>
+                  )}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* RESEARCH */}
       <section className="max-w-6xl mx-auto px-10 py-20">
         <h2 className="text-3xl font-semibold mb-10">Research</h2>
 
         <div className="grid md:grid-cols-2 gap-8">
-          <ResearchCard
-            title="Direct Numerical Simulation (DNS)"
-            desc="High-order, high-fidelity simulations of turbulent flows using advanced numerical schemes."
-          />
-          <ResearchCard
-            title="Immersed Boundary Methods (IBM)"
-            desc="Accurate representation of complex geometries in incompressible flow solvers."
-          />
-          <ResearchCard
-            title="High-Performance Computing (HPC)"
-            desc="Scalable multi-GPU and MPI-based simulation frameworks."
-          />
-          <ResearchCard
-            title="Multiphysics & Multiphase Flows"
-            desc="Coupled transport, heat transfer, and interfacial phenomena."
-          />
+          {researchAreas.map((r) => (
+            <Link key={r.slug} href={`/research/${r.slug}`}>
+              <div className="bg-white border border-[#B87333]/30 rounded-2xl p-6 shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 h-full cursor-pointer">
+                <h3 className="text-xl font-semibold mb-3">{r.title}</h3>
+                <p className="text-gray-600 text-sm">{r.desc}</p>
+              </div>
+            </Link>
+          ))}
         </div>
 
         <div className="mt-12 text-center">
-          <a
+          <Link
             href="/research"
             className="inline-block px-8 py-3 rounded-lg border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition duration-300 font-medium tracking-wide"
           >
             Learn More →
-          </a>
+          </Link>
         </div>
       </section>
 
       {/* RECENT PUBLICATIONS */}
-      <section className="bg-gray-50 py-20 px-10">
+      <section className="bg-gray-50 py-20 px-10 border-t border-gray-100">
         <div className="max-w-5xl mx-auto">
           <h2 className="text-3xl font-semibold mb-10">
             Recent Publications
@@ -103,16 +168,15 @@ export default function Home() {
           </div>
 
           <div className="mt-12 text-center">
-            <a
+            <Link
               href="/publications"
               className="inline-block px-8 py-3 rounded-lg border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition duration-300 font-medium tracking-wide"
             >
               View All Publications →
-            </a>
+            </Link>
           </div>
         </div>
       </section>
-
 
       {/* RECRUITMENT */}
       <section className="bg-white py-20 px-10">
@@ -132,13 +196,12 @@ export default function Home() {
           </ul>
 
           <div className="mt-8">
-            <a
-	  //{/*href="mailto:manjul.sharma@mahindrauniversity.edu.in"*/}
+            <Link
               href="/opportunities"
-	  className="inline-block px-8 py-3 rounded-lg border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition duration-300 font-medium tracking-wide"
+              className="inline-block px-8 py-3 rounded-lg border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition duration-300 font-medium tracking-wide"
             >
               Opportunities →
-            </a>
+            </Link>
           </div>
         </div>
       </section>

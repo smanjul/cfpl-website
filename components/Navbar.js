@@ -115,6 +115,15 @@ export default function Navbar() {
             Contact
           </Link>
 
+          <a
+            href="/cv.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-1.5 text-xs font-semibold rounded-md border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition duration-200 tracking-wide"
+          >
+            CV ↓
+          </a>
+
         </div>
       </div>
     </nav>

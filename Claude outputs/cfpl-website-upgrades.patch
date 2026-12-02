@@ -1,0 +1,626 @@
+From 72fe3ad9666d0ea6c8dcb7def68d648f03f6b8e3 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Wed, 2 Dec 2026 22:19:57 +0530
+Subject: [PATCH] Add News section, Footer, CV link, fix research tiles,
+ enhance People page
+
+- Homepage: Add News & Updates section (ANRF award, lab launch, positions)
+- Homepage: Fix research tiles to match /research page labels and link to slug pages
+- Navbar: Add CV download button linking to /cv.pdf
+- Footer: New site-wide Footer component with lab address, nav links, profiles
+- Layout: Import and render Footer below page content
+- People: Richer PI card with bio, research tags, Scholar/ORCID/CV/Email links, Alumni placeholder
+- SEO: Add unique metadata exports to About, People, and Opportunities pages
+- Cleanup: Remove unused Navbar imports on static pages
+
+Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AZvT5HiW7jkYpXJMJ8QAbe
+---
+ app/about/page.js         |   9 ++-
+ app/layout.tsx            |   3 +
+ app/opportunities/page.js |   9 +--
+ app/page.js               | 135 ++++++++++++++++++++++++---------
+ app/people/page.js        | 153 +++++++++++++++++++++++++++-----------
+ components/Footer.js      | 111 +++++++++++++++++++++++++++
+ components/Navbar.js      |   9 +++
+ 7 files changed, 341 insertions(+), 88 deletions(-)
+ create mode 100644 components/Footer.js
+
+diff --git a/app/about/page.js b/app/about/page.js
+index 79e6ff8..9e8fa31 100644
+--- a/app/about/page.js
++++ b/app/about/page.js
+@@ -1,11 +1,13 @@
+-import Navbar from "@/components/Navbar";
+ import Image from "next/image";
+ 
++export const metadata = {
++  title: "About | Dr. Manjul Sharma – Complex Flow Physics Lab",
++  description: "Dr. Manjul Sharma is an Assistant Professor at Mahindra University working on high-fidelity CFD, turbulence, and GPU-accelerated simulation of complex fluid systems.",
++};
++
+ export default function About() {
+   return (
+     <>
+-  {/*<Navbar />*/}
+-
+       <main className="max-w-6xl mx-auto px-10 py-20">
+         
+         {/* HEADER */}
+@@ -166,6 +168,5 @@ export default function About() {
+         </section>
+ 
+       </main>
+-    </>
+   );
+ }
+diff --git a/app/layout.tsx b/app/layout.tsx
+index 6eff538..9845663 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -1,6 +1,7 @@
+ import "./globals.css";
+ import { Inter } from "next/font/google";
+ import Navbar from "@/components/Navbar";
++import Footer from "@/components/Footer";
+ import { Suspense } from "react";
+ import GoogleAnalytics from "@/components/GoogleAnalytics";
+ 
+@@ -27,6 +28,8 @@ export default function RootLayout({
+         </Suspense>
+ 
+         {children}
++
++        <Footer />
+       </body>
+     </html>
+   );
+diff --git a/app/opportunities/page.js b/app/opportunities/page.js
+index 3a0ca44..367c8c4 100644
+--- a/app/opportunities/page.js
++++ b/app/opportunities/page.js
+@@ -1,10 +1,10 @@
+-import Navbar from "@/components/Navbar";
++export const metadata = {
++  title: "Opportunities | Complex Flow Physics Lab",
++  description: "PhD and research intern positions at the Complex Flow Physics Lab, Mahindra University. Work on turbulence, CFD, and GPU-accelerated simulation.",
++};
+ 
+ export default function Opportunities() {
+   return (
+-    <>
+-      {/*<Navbar />*/}
+-
+       <main className="max-w-5xl mx-auto px-10 py-20">
+ 
+         {/* HEADLINE */}
+@@ -71,6 +71,5 @@ export default function Opportunities() {
+         </section>
+ 
+       </main>
+-    </>
+   );
+ }
+diff --git a/app/page.js b/app/page.js
+index 332cd7d..24b591a 100644
+--- a/app/page.js
++++ b/app/page.js
+@@ -1,19 +1,57 @@
+-import Navbar from "@/components/Navbar";
+ import FlowField from "@/components/FlowField";
+-import ResearchCard from "@/components/ResearchCard";
+ import PublicationItem from "@/components/PublicationItem";
+ import { getRecentPublications } from "@/lib/getRecentPublications";
++import Link from "next/link";
++
++const researchAreas = [
++  {
++    title: "High-Order CFD",
++    slug: "high-order-cfd",
++    desc: "Development of high-order accurate numerical schemes for compressible and incompressible flows.",
++  },
++  {
++    title: "Turbulence & Vortex Dynamics",
++    slug: "turbulence",
++    desc: "DNS and analysis of vortex breakdown, helicity transport, and multi-scale turbulence structures.",
++  },
++  {
++    title: "Immersed Boundary Methods",
++    slug: "immersed-boundary",
++    desc: "Cartesian-grid solvers for complex and moving geometries using sharp-interface techniques.",
++  },
++  {
++    title: "Multiphase & Multiphysics Flows",
++    slug: "multiphase",
++    desc: "Coupled transport phenomena involving heat, mass transfer, and interfacial interactions.",
++  },
++];
++
++const news = [
++  {
++    date: "Jan 2026",
++    text: "ANRF-PMECRG early career grant awarded for GPU-accelerated DNS of salt-finger convection (₹6M, 2026–2029).",
++    tag: "Award",
++  },
++  {
++    date: "May 2025",
++    text: "Complex Flow Physics Lab established at the École Centrale School of Engineering, Mahindra University.",
++    tag: "Lab",
++  },
++  {
++    date: "Ongoing",
++    text: "PhD and research intern positions available in turbulence, immersed boundary methods, and high-order CFD.",
++    tag: "Positions",
++    link: "/opportunities",
++  },
++];
+ 
+ export default function Home() {
+   const publications = getRecentPublications();
+ 
+   return (
+     <>
+-      {/*<Navbar />*/}
+-
+       {/* HERO */}
+-	{/*<section className="relative h-[80vh] flex items-center justify-center text-center overflow-hidden"> */}
+-	  <section className="relative w-full h-screen flex items-center justify-center text-center overflow-hidden">
++      <section className="relative w-full h-screen flex items-center justify-center text-center overflow-hidden">
+         <div className="absolute inset-0 -z-10">
+           <FlowField />
+         </div>
+@@ -24,9 +62,7 @@ export default function Home() {
+           <h1 className="text-8xl font-semibold mb-6 text-white">
+             Complex Flow Physics Lab
+           </h1>
+-
+-	{/* <p className="text-4xl text-gray-200 max-w-3xl mx-auto"> */}
+-		  <p className="text-4xl text-gray-200 max-w-3xl mx-auto">
++          <p className="text-4xl text-gray-200 max-w-3xl mx-auto">
+             High-fidelity simulation of complex fluid systems
+           </p>
+         </div>
+@@ -48,7 +84,6 @@ export default function Home() {
+       {/* ABOUT */}
+       <section className="max-w-6xl mx-auto px-10 py-20">
+         <h2 className="text-4xl font-semibold mb-6">About the Lab</h2>
+-
+         <p className="text-gray-700 leading-relaxed text-2xl">
+           The Complex Flow Physics Lab (CFPL) focuses on high-fidelity numerical
+           simulations of complex fluid systems, with emphasis on turbulence,
+@@ -56,41 +91,71 @@ export default function Home() {
+         </p>
+       </section>
+ 
++      {/* NEWS */}
++      <section className="bg-gray-50 py-16 px-10 border-y border-gray-100">
++        <div className="max-w-6xl mx-auto">
++          <h2 className="text-3xl font-semibold mb-10">News &amp; Updates</h2>
++          <div className="space-y-5">
++            {news.map((item, i) => (
++              <div key={i} className="flex gap-5 items-start">
++                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider pt-1 w-20 shrink-0">
++                  {item.date}
++                </span>
++                <span
++                  className={`text-xs font-semibold px-2 py-0.5 rounded-full shrink-0 mt-0.5 ${
++                    item.tag === "Award"
++                      ? "bg-amber-100 text-amber-700"
++                      : item.tag === "Lab"
++                      ? "bg-blue-100 text-blue-700"
++                      : "bg-green-100 text-green-700"
++                  }`}
++                >
++                  {item.tag}
++                </span>
++                <p className="text-gray-700 text-sm leading-relaxed">
++                  {item.text}
++                  {item.link && (
++                    <>
++                      {" "}
++                      <Link href={item.link} className="text-[#B87333] hover:underline font-medium">
++                        Apply →
++                      </Link>
++                    </>
++                  )}
++                </p>
++              </div>
++            ))}
++          </div>
++        </div>
++      </section>
++
+       {/* RESEARCH */}
+       <section className="max-w-6xl mx-auto px-10 py-20">
+         <h2 className="text-3xl font-semibold mb-10">Research</h2>
+ 
+         <div className="grid md:grid-cols-2 gap-8">
+-          <ResearchCard
+-            title="Direct Numerical Simulation (DNS)"
+-            desc="High-order, high-fidelity simulations of turbulent flows using advanced numerical schemes."
+-          />
+-          <ResearchCard
+-            title="Immersed Boundary Methods (IBM)"
+-            desc="Accurate representation of complex geometries in incompressible flow solvers."
+-          />
+-          <ResearchCard
+-            title="High-Performance Computing (HPC)"
+-            desc="Scalable multi-GPU and MPI-based simulation frameworks."
+-          />
+-          <ResearchCard
+-            title="Multiphysics & Multiphase Flows"
+-            desc="Coupled transport, heat transfer, and interfacial phenomena."
+-          />
++          {researchAreas.map((r) => (
++            <Link key={r.slug} href={`/research/${r.slug}`}>
++              <div className="bg-white border border-[#B87333]/30 rounded-2xl p-6 shadow-md hover:shadow-xl hover:-translate-y-1 transition duration-300 h-full cursor-pointer">
++                <h3 className="text-xl font-semibold mb-3">{r.title}</h3>
++                <p className="text-gray-600 text-sm">{r.desc}</p>
++              </div>
++            </Link>
++          ))}
+         </div>
+ 
+         <div className="mt-12 text-center">
+-          <a
++          <Link
+             href="/research"
+             className="inline-block px-8 py-3 rounded-lg border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition duration-300 font-medium tracking-wide"
+           >
+             Learn More →
+-          </a>
++          </Link>
+         </div>
+       </section>
+ 
+       {/* RECENT PUBLICATIONS */}
+-      <section className="bg-gray-50 py-20 px-10">
++      <section className="bg-gray-50 py-20 px-10 border-t border-gray-100">
+         <div className="max-w-5xl mx-auto">
+           <h2 className="text-3xl font-semibold mb-10">
+             Recent Publications
+@@ -103,17 +168,16 @@ export default function Home() {
+           </div>
+ 
+           <div className="mt-12 text-center">
+-            <a
++            <Link
+               href="/publications"
+               className="inline-block px-8 py-3 rounded-lg border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition duration-300 font-medium tracking-wide"
+             >
+               View All Publications →
+-            </a>
++            </Link>
+           </div>
+         </div>
+       </section>
+ 
+-
+       {/* RECRUITMENT */}
+       <section className="bg-white py-20 px-10">
+         <div className="max-w-5xl mx-auto">
+@@ -132,13 +196,12 @@ export default function Home() {
+           </ul>
+ 
+           <div className="mt-8">
+-            <a
+-	  //{/*href="mailto:manjul.sharma@mahindrauniversity.edu.in"*/}
++            <Link
+               href="/opportunities"
+-	  className="inline-block px-8 py-3 rounded-lg border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition duration-300 font-medium tracking-wide"
++              className="inline-block px-8 py-3 rounded-lg border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition duration-300 font-medium tracking-wide"
+             >
+               Opportunities →
+-            </a>
++            </Link>
+           </div>
+         </div>
+       </section>
+diff --git a/app/people/page.js b/app/people/page.js
+index 96ab597..4301f67 100644
+--- a/app/people/page.js
++++ b/app/people/page.js
+@@ -1,53 +1,120 @@
+ import Image from "next/image";
+-import Navbar from "@/components/Navbar";
++
++export const metadata = {
++  title: "People | Complex Flow Physics Lab",
++  description: "Meet the team at the Complex Flow Physics Lab — faculty and students at Mahindra University.",
++};
+ 
+ export default function People() {
+   return (
+-    <>
+-      {/*<Navbar />*/}
+-
+-      <main className="max-w-6xl mx-auto px-10 py-20">
+-        <h1 className="text-4xl font-semibold mb-12">People</h1>
+-
+-        {/* Faculty */}
+-        <section className="mb-16">
+-          <h2 className="text-2xl font-semibold mb-6">Faculty</h2>
+-
+-          <div className="flex items-center gap-6">
+-
+-            {/* ✅ Profile Image */}
+-            <Image
+-              src="/profile.jpg"
+-              alt="Dr. Manjul Sharma"
+-              width={112}
+-              height={112}
+-              className="rounded-full object-cover border shadow-sm"
+-            />
+-
+-            <div>
+-              <h3 className="text-lg font-medium">Dr. Manjul Sharma</h3>
+-              <p className="text-gray-600">Assistant Professor</p>
+-              <p className="text-gray-500 text-sm">
+-                CFD • Turbulence • HPC
+-              </p>
++    <main className="max-w-6xl mx-auto px-10 py-20">
++      <h1 className="text-4xl font-semibold mb-12">People</h1>
++
++      {/* PRINCIPAL INVESTIGATOR */}
++      <section className="mb-20">
++        <h2 className="text-2xl font-semibold mb-8 text-gray-700 uppercase tracking-widest text-sm">
++          Principal Investigator
++        </h2>
++
++        <div className="bg-white border border-gray-100 rounded-2xl shadow-sm p-8 flex flex-col md:flex-row gap-8 items-start">
++
++          <Image
++            src="/profile.jpg"
++            alt="Dr. Manjul Sharma"
++            width={140}
++            height={140}
++            className="rounded-full object-cover border-2 border-[#B87333]/20 shadow-md shrink-0"
++          />
++
++          <div className="flex-1">
++            <h3 className="text-2xl font-semibold mb-1">Dr. Manjul Sharma</h3>
++            <p className="text-gray-600 mb-1">Assistant Professor</p>
++            <p className="text-gray-500 text-sm mb-4">
++              Mechanical &amp; Aerospace Engineering · École Centrale School of Engineering · Mahindra University
++            </p>
++
++            <p className="text-gray-700 text-sm leading-relaxed mb-5">
++              Dr. Sharma works on high-fidelity numerical simulations of turbulent and convective flows,
++              with a focus on high-order methods, immersed boundary techniques, and GPU-accelerated
++              high-performance computing. His current work, supported by an ANRF-PMECRG early career
++              grant, targets machine-learning–augmented DNS of salt-finger convection.
++            </p>
++
++            {/* Research interests */}
++            <div className="flex flex-wrap gap-2 mb-5">
++              {["CFD", "Turbulence", "DNS", "Immersed Boundary", "HPC / GPU", "Convection"].map((tag) => (
++                <span
++                  key={tag}
++                  className="text-xs font-medium px-3 py-1 rounded-full bg-[#B87333]/10 text-[#8B5520] border border-[#B87333]/20"
++                >
++                  {tag}
++                </span>
++              ))}
+             </div>
+ 
++            {/* Links */}
++            <div className="flex flex-wrap gap-3 text-sm">
++              <a
++                href="https://scholar.google.com/citations?user=O0spKioAAAAJ"
++                target="_blank"
++                rel="noopener noreferrer"
++                className="px-3 py-1.5 rounded-md border border-gray-300 text-gray-600 hover:border-[#B87333] hover:text-[#B87333] transition text-xs font-medium"
++              >
++                Google Scholar
++              </a>
++              <a
++                href="https://orcid.org/0000-0003-1845-2585"
++                target="_blank"
++                rel="noopener noreferrer"
++                className="px-3 py-1.5 rounded-md border border-gray-300 text-gray-600 hover:border-[#B87333] hover:text-[#B87333] transition text-xs font-medium"
++              >
++                ORCID
++              </a>
++              <a
++                href="/cv.pdf"
++                target="_blank"
++                rel="noopener noreferrer"
++                className="px-3 py-1.5 rounded-md border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition text-xs font-medium"
++              >
++                Download CV
++              </a>
++              <a
++                href="mailto:manjul.sharma@mahindrauniversity.edu.in"
++                className="px-3 py-1.5 rounded-md border border-gray-300 text-gray-600 hover:border-[#B87333] hover:text-[#B87333] transition text-xs font-medium"
++              >
++                Email
++              </a>
++            </div>
+           </div>
+-        </section>
+-
+-        {/* Students */}
+-        <section>
+-          <h2 className="text-2xl font-semibold mb-6">Students</h2>
+-
+-          <p className="text-gray-500 italic">
+-            The lab is actively recruiting PhD students and research interns. See{" "}
+-            <a href="/opportunities" className="text-[#B87333] underline hover:opacity-80">
+-              Opportunities
+-            </a>{" "}
+-            for open positions.
++        </div>
++      </section>
++
++      {/* STUDENTS */}
++      <section className="mb-20">
++        <h2 className="text-sm font-semibold mb-8 text-gray-700 uppercase tracking-widest">
++          Students &amp; Research Scholars
++        </h2>
++
++        <div className="bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-10 text-center">
++          <p className="text-gray-500 text-sm mb-4">
++            The lab is actively recruiting PhD students and research interns.
+           </p>
+-        </section>
+-      </main>
+-    </>
++          <a
++            href="/opportunities"
++            className="inline-block px-6 py-2 rounded-lg border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition text-sm font-medium"
++          >
++            View Open Positions →
++          </a>
++        </div>
++      </section>
++
++      {/* ALUMNI placeholder */}
++      <section>
++        <h2 className="text-sm font-semibold mb-6 text-gray-700 uppercase tracking-widest">
++          Alumni
++        </h2>
++        <p className="text-gray-400 text-sm italic">Alumni will be listed here.</p>
++      </section>
++    </main>
+   );
+ }
+diff --git a/components/Footer.js b/components/Footer.js
+new file mode 100644
+index 0000000..84d157a
+--- /dev/null
++++ b/components/Footer.js
+@@ -0,0 +1,111 @@
++import Link from "next/link";
++
++export default function Footer() {
++  const year = new Date().getFullYear();
++
++  return (
++    <footer className="bg-gray-900 text-gray-300 mt-auto">
++      <div className="max-w-6xl mx-auto px-10 py-14 grid md:grid-cols-3 gap-10">
++
++        {/* COLUMN 1 — Identity */}
++        <div>
++          <p className="text-white font-semibold text-sm mb-1 tracking-wide uppercase">
++            Complex Flow Physics Lab
++          </p>
++          <p className="text-gray-400 text-sm leading-relaxed">
++            École Centrale School of Engineering<br />
++            Mahindra University<br />
++            Hyderabad – 500 043, India
++          </p>
++          <p className="text-gray-400 text-sm mt-3">
++            <a
++              href="mailto:manjul.sharma@mahindrauniversity.edu.in"
++              className="hover:text-[#B87333] transition"
++            >
++              manjul.sharma@mahindrauniversity.edu.in
++            </a>
++          </p>
++        </div>
++
++        {/* COLUMN 2 — Navigation */}
++        <div>
++          <p className="text-white font-semibold text-sm mb-4 tracking-wide uppercase">
++            Navigate
++          </p>
++          <ul className="space-y-2 text-sm">
++            {[
++              { label: "Research", href: "/research" },
++              { label: "Publications", href: "/publications" },
++              { label: "People", href: "/people" },
++              { label: "Teaching", href: "/teaching" },
++              { label: "Opportunities", href: "/opportunities" },
++              { label: "Contact", href: "/contact" },
++            ].map(({ label, href }) => (
++              <li key={href}>
++                <Link href={href} className="hover:text-[#B87333] transition">
++                  {label}
++                </Link>
++              </li>
++            ))}
++          </ul>
++        </div>
++
++        {/* COLUMN 3 — External links */}
++        <div>
++          <p className="text-white font-semibold text-sm mb-4 tracking-wide uppercase">
++            Profiles
++          </p>
++          <ul className="space-y-2 text-sm">
++            <li>
++              <a
++                href="https://scholar.google.com/citations?user=O0spKioAAAAJ"
++                target="_blank"
++                rel="noopener noreferrer"
++                className="hover:text-[#B87333] transition"
++              >
++                Google Scholar
++              </a>
++            </li>
++            <li>
++              <a
++                href="https://orcid.org/0000-0003-1845-2585"
++                target="_blank"
++                rel="noopener noreferrer"
++                className="hover:text-[#B87333] transition"
++              >
++                ORCID
++              </a>
++            </li>
++            <li>
++              <a
++                href="https://www.mahindrauniversity.edu.in/faculty/manjul-sharma/"
++                target="_blank"
++                rel="noopener noreferrer"
++                className="hover:text-[#B87333] transition"
++              >
++                University Profile
++              </a>
++            </li>
++            <li>
++              <a
++                href="https://github.com/smanjul"
++                target="_blank"
++                rel="noopener noreferrer"
++                className="hover:text-[#B87333] transition"
++              >
++                GitHub
++              </a>
++            </li>
++          </ul>
++        </div>
++      </div>
++
++      {/* Bottom bar */}
++      <div className="border-t border-gray-800 py-5 px-10">
++        <p className="text-center text-xs text-gray-500">
++          © {year} Complex Flow Physics Lab · Mahindra University · Hyderabad
++        </p>
++      </div>
++    </footer>
++  );
++}
+diff --git a/components/Navbar.js b/components/Navbar.js
+index 19116f0..cc27d0f 100644
+--- a/components/Navbar.js
++++ b/components/Navbar.js
+@@ -115,6 +115,15 @@ export default function Navbar() {
+             Contact
+           </Link>
+ 
++          <a
++            href="/cv.pdf"
++            target="_blank"
++            rel="noopener noreferrer"
++            className="px-3 py-1.5 text-xs font-semibold rounded-md border border-[#B87333] text-[#B87333] hover:bg-[#B87333] hover:text-white transition duration-200 tracking-wide"
++          >
++            CV ↓
++          </a>
++
+         </div>
+       </div>
+     </nav>
+-- 
+2.43.0
+
