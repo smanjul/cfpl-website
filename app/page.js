@@ -28,8 +28,8 @@ const researchAreas = [
 
 const news = [
   {
-    date: "Apr 2026",
-    text: "ANRF-PMECRG early career grant awarded for GPU-accelerated DNS of salt-finger convection (₹60 Lakhs, 2026–2029).",
+    date: "Jan 2026",
+    text: "ANRF-PMECRG early career grant awarded for GPU-accelerated DNS of salt-finger convection (₹6M, 2026–2029).",
     tag: "Award",
   },
   {
@@ -73,7 +73,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto flex flex-wrap items-center gap-3">
           <span className="text-amber-600 text-lg">🏆</span>
           <p className="text-amber-900 text-sm font-medium flex-1">
-            <strong>ANRF-PMECRG 2026</strong> — GPU-Accelerated Machine-Learning Framework for DNS of Salt-Finger Convection (₹60 Lakhs, 2026–2029)
+            <strong>ANRF-PMECRG 2026</strong> — GPU-Accelerated Machine-Learning Framework for DNS of Salt-Finger Convection (₹6M, 2026–2029)
           </p>
           <a href="/funding" className="text-sm text-amber-700 underline hover:text-amber-900 whitespace-nowrap font-medium">
             View Funding →
@@ -92,13 +92,13 @@ export default function Home() {
       </section>
 
       {/* NEWS */}
-      <section className="py-20 px-10 border-t border-gray-100">
+      <section className="py-20 px-10 border-t border-gray-100 bg-gray-50">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-semibold mb-10">News &amp; Updates</h2>
           <div className="space-y-4">
             {news.map((item, i) => (
-              <div key={i} className="relative bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-200 pl-8 overflow-hidden">
-                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#B87333] rounded-l-xl" />
+              <div key={i} className="relative bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-200 overflow-hidden" style={{paddingLeft: "2rem"}}>
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#B87333]" />
                 <div className="flex flex-wrap items-center gap-3 mb-2">
                   <span
                     className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
