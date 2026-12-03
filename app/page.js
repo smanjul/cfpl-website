@@ -28,7 +28,7 @@ const researchAreas = [
 
 const news = [
   {
-    date: "Jan 2026",
+    date: "Apr 2026",
     text: "ANRF-PMECRG early career grant awarded for GPU-accelerated DNS of salt-finger convection (₹6M, 2026–2029).",
     tag: "Award",
   },
