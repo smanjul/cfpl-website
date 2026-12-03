@@ -92,26 +92,29 @@ export default function Home() {
       </section>
 
       {/* NEWS */}
-      <section className="bg-gray-50 py-16 px-10 border-y border-gray-100">
+      <section className="py-20 px-10 border-t border-gray-100">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-3xl font-semibold mb-10">News &amp; Updates</h2>
-          <div className="space-y-5">
+          <div className="space-y-4">
             {news.map((item, i) => (
-              <div key={i} className="flex gap-5 items-start">
-                <span className="text-xs font-semibold text-gray-400 uppercase tracking-wider pt-1 w-20 shrink-0">
-                  {item.date}
-                </span>
-                <span
-                  className={`text-xs font-semibold px-2 py-0.5 rounded-full shrink-0 mt-0.5 ${
-                    item.tag === "Award"
-                      ? "bg-amber-100 text-amber-700"
-                      : item.tag === "Lab"
-                      ? "bg-blue-100 text-blue-700"
-                      : "bg-green-100 text-green-700"
-                  }`}
-                >
-                  {item.tag}
-                </span>
+              <div key={i} className="relative bg-white border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow duration-200 pl-8 overflow-hidden">
+                <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#B87333] rounded-l-xl" />
+                <div className="flex flex-wrap items-center gap-3 mb-2">
+                  <span
+                    className={`text-xs font-semibold px-2.5 py-0.5 rounded-full ${
+                      item.tag === "Award"
+                        ? "bg-amber-100 text-amber-700"
+                        : item.tag === "Lab"
+                        ? "bg-blue-100 text-blue-700"
+                        : "bg-green-100 text-green-700"
+                    }`}
+                  >
+                    {item.tag}
+                  </span>
+                  <span className="text-xs font-medium text-gray-400 uppercase tracking-wider">
+                    {item.date}
+                  </span>
+                </div>
                 <p className="text-gray-700 text-sm leading-relaxed">
                   {item.text}
                   {item.link && (
