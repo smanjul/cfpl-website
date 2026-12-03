@@ -6,13 +6,15 @@ const grants = [
     agency: "ANRF-PMECRG",
     duration: "2026 – 2029",
     amount: "₹ 60 Lakhs",
+    Role: "PI"
   },
-//  {
-//    title: "Turbulence and vortex dynamics in high-speed flows",
-//    agency: "DST (Proposed)",
-//    duration: "—",
-//    amount: "—",
-//  },
+  {
+    title: "Investigation of Wake–Blade Interaction and Aeroelastic Response in a Linear Cascade",
+    agency: "Mahindra University (Internal Research Grant)",
+    duration: "2026 - 2028",
+    amount: "₹ 6.4 Lakhs",
+    Role: "Co-PI"
+  },
 ];
 
 export default function Funding() {
@@ -44,6 +46,10 @@ export default function Funding() {
 
                 <p className="text-sm text-gray-500 mt-1">
                   Duration: {g.duration} &nbsp;|&nbsp; Amount: {g.amount}
+                </p>
+
+                <p className="text-gray-600">
+                  {g.Role}
                 </p>
               </div>
 
