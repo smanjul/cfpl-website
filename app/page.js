@@ -28,7 +28,7 @@ const researchAreas = [
 
 const news = [
   {
-    date: "Jan 2026",
+    date: "Apr 2026",
     text: "ANRF-PMECRG early career grant awarded for GPU-accelerated DNS of salt-finger convection (₹60 Lakhs, 2026–2029).",
     tag: "Award",
   },
@@ -36,6 +36,11 @@ const news = [
     date: "May 2025",
     text: "Complex Flow Physics Lab established at the École Centrale School of Engineering, Mahindra University.",
     tag: "Lab",
+  },
+  {
+    date: "Oct 2025",
+    text: "Investigation of Wake–Blade Interaction and Aeroelastic Response in a Linear Cascade",
+    tag: "Award",
   },
   {
     date: "Ongoing",
