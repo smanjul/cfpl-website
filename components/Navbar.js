@@ -87,7 +87,7 @@ export default function Navbar() {
               }`}
             >
               <Link href="/about" className="block px-5 py-3 text-gray-800 hover:bg-gray-50">
-                About
+                About PI
               </Link>
               <Link href="/people" className="block px-5 py-3 text-gray-800 hover:bg-gray-50">
                 People
