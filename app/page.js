@@ -29,7 +29,7 @@ const researchAreas = [
 const news = [
   {
     date: "Jan 2026",
-    text: "ANRF-PMECRG early career grant awarded for GPU-accelerated DNS of salt-finger convection (₹6M, 2026–2029).",
+    text: "ANRF-PMECRG early career grant awarded for GPU-accelerated DNS of salt-finger convection (₹60 Lakhs, 2026–2029).",
     tag: "Award",
   },
   {
@@ -73,7 +73,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto flex flex-wrap items-center gap-3">
           <span className="text-amber-600 text-lg">🏆</span>
           <p className="text-amber-900 text-sm font-medium flex-1">
-            <strong>ANRF-PMECRG 2026</strong> — GPU-Accelerated Machine-Learning Framework for DNS of Salt-Finger Convection (₹6M, 2026–2029)
+            <strong>ANRF-PMECRG 2026</strong> — GPU-Accelerated Machine-Learning Framework for DNS of Salt-Finger Convection (₹60 Lakhs, 2026–2029)
           </p>
           <a href="/funding" className="text-sm text-amber-700 underline hover:text-amber-900 whitespace-nowrap font-medium">
             View Funding →
