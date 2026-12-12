@@ -34,11 +34,12 @@ export default function Footer() {
           </p>
           <ul className="space-y-2 text-sm">
             {[
-              { label: "About PI", href: "/about" },
-              { label: "About PI", href: "/about" },
+              { label: "Home", href: "/" },
               { label: "Research", href: "/research" },
               { label: "Publications", href: "/publications" },
+              { label: "About PI", href: "/about" },
               { label: "People", href: "/people" },
+              { label: "Funding", href: "/funding" },
               { label: "Teaching", href: "/teaching" },
               { label: "Opportunities", href: "/opportunities" },
               { label: "Contact", href: "/contact" },
