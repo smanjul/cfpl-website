@@ -38,7 +38,7 @@ const news = [
     tag: "Lab",
   },
   {
-    date: "Oct 2025",
+    date: "Oct 2026",
     text: "Investigation of Wake–Blade Interaction and Aeroelastic Response in a Linear Cascade",
     tag: "Award",
   },
