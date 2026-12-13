@@ -5,6 +5,19 @@ export const metadata = {
   description: "Meet the team at the Complex Flow Physics Lab — faculty and students at Mahindra University.",
 };
 
+const gradStudents = [
+  {
+    name: "Akshay Deswal",
+    degree: "M.Tech",
+    duration: "Fall 2025 – Spring 2027",
+  },
+  {
+    name: "P Sai Surya Krishna Teja",
+    degree: "M.Tech",
+    duration: "Fall 2025 – Spring 2027",
+  },
+];
+
 export default function People() {
   return (
     <main className="max-w-6xl mx-auto px-10 py-20">
@@ -89,13 +102,27 @@ export default function People() {
         </div>
       </section>
 
-      {/* STUDENTS */}
+      {/* GRADUATE STUDENTS */}
       <section className="mb-20">
         <h2 className="text-sm font-semibold mb-8 text-gray-700 uppercase tracking-widest">
-          Students &amp; Research Scholars
+          Graduate Students
         </h2>
 
-        <div className="bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-10 text-center">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {gradStudents.map((s) => (
+            <div
+              key={s.name}
+              className="relative bg-white border border-gray-100 rounded-xl p-6 shadow-sm overflow-hidden"
+            >
+              <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-[#B87333]" />
+              <p className="text-base font-semibold text-gray-800 mb-1">{s.name}</p>
+              <p className="text-sm text-gray-500">{s.degree} · {s.duration}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* Recruiting note */}
+        <div className="mt-6 bg-gray-50 border border-dashed border-gray-200 rounded-2xl p-8 text-center">
           <p className="text-gray-500 text-sm mb-4">
             The lab is actively recruiting PhD students and research interns.
           </p>
