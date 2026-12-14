@@ -124,7 +124,7 @@ export default function FlowField() {
       ppx[i] = px[i] = Math.random() * W;
       ppy[i] = py[i] = Math.random() * H;
       age[i]  = 0;
-      mage[i] = 55 + Math.random() * 90;
+      mage[i] = 100 + Math.random() * 160;
       band[i] = 0;
     }
     for (let i = 0; i < N; i++) spawn(i);
@@ -201,8 +201,8 @@ export default function FlowField() {
         const spd = Math.sqrt(u * u + v * v);
         if (spd > sMax) sMax = spd;
         ppx[i] = px[i]; ppy[i] = py[i];
-        px[i] += u * 20000;
-        py[i] += v * 20000;
+        px[i] += u * 5000;
+        py[i] += v * 5000;
         age[i]++;
         if (age[i] >= mage[i] || px[i] < 0 || px[i] > W || py[i] < 0 || py[i] > H) {
           spawn(i);
@@ -251,7 +251,7 @@ export default function FlowField() {
       for (let i = 0; i < N; i++) {
         const { u, v } = velocity(px[i] / W, py[i] / H);
         ppx[i] = px[i]; ppy[i] = py[i];
-        px[i] += u * 20000; py[i] += v * 20000;
+        px[i] += u * 5000; py[i] += v * 5000;
         age[i]++;
         if (age[i] >= mage[i] || px[i]<0 || px[i]>W || py[i]<0 || py[i]>H) spawn(i);
       }
