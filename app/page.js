@@ -30,7 +30,7 @@ const news = [
   {
     date: "Apr 2026",
     text: "ANRF-PMECRG early career grant awarded for GPU-accelerated DNS of salt-finger convection (₹60 Lakhs, 2026–2029).",
-    tag: "Award",
+    tag: "Grant",
   },
   {
     date: "May 2025",
@@ -40,7 +40,7 @@ const news = [
   {
     date: "Oct 2026",
     text: "Investigation of Wake–Blade Interaction and Aeroelastic Response in a Linear Cascade",
-    tag: "Award",
+    tag: "Grant",
   },
   {
     date: "Ongoing",
